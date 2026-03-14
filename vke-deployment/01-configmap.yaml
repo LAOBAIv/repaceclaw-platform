@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: xhs-saas-config
+  namespace: xhs-saas
+data:
+  # 后端配置
+  DATABASE_URL: "postgresql://postgres:password@postgres-service:5432/xhs_saas"
+  REDIS_URL: "redis://redis-service:6379/0"
+  ENV: "production"
+  DEBUG: "false"
+  ALLOWED_ORIGINS: "https://claw.vright.cn"
+  API_PORT: "8000"
+  ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+  REFRESH_TOKEN_EXPIRE_DAYS: "30"
+  
+  # 前端配置  
+  VITE_API_URL: "/api/v1"
+  VITE_WS_URL: "wss://claw.vright.cn/ws"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: xhs-saas-secrets
+  namespace: xhs-saas
+type: Opaque
+stringData:
+  # JWT 密钥（生产环境请使用强随机密钥）
+  SECRET_KEY: "YOUR_GENERATED_SECRET_KEY_HERE"
+  
+  # 数据库密码
+  POSTGRES_PASSWORD: "YOUR_POSTGRES_PASSWORD"
+  
+  # Redis 密码
+  REDIS_PASSWORD: "YOUR_REIS_PASSWORD"
+  
+  # ARK API Key
+  ARK_API_KEY: "YOUR_ARK_API_KEY"
